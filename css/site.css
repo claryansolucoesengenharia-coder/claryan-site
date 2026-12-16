@@ -67,7 +67,8 @@ h2{font-size:clamp(1.95rem,4vw,3rem);max-width:20ch;text-wrap:balance}
 .btn.vazado:hover{background:var(--ouro);color:#14110A}
 .topo .btn{padding:11px 20px;font-size:15px}
 @media(max-width:980px){.nav{display:none}}
-@media(max-width:720px){.topo .btn{display:none}.topo .wrap{height:64px}}
+@media(max-width:720px){.topo .wrap{height:64px}.topo .btn{padding:10px 14px;font-size:13px}}
+@media(max-width:400px){.marca small{display:none}.topo .btn{padding:9px 12px;font-size:12px;letter-spacing:0}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--navy-deep)}
@@ -330,3 +331,59 @@ footer a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.cortina{display:none !important}}
 .palco3d .falhou{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;
   padding:30px;color:var(--aco);font-size:15px;background:rgba(6,19,36,.7)}
+
+
+/* ====== rolagem suave ate as ancoras ====== */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section[id]{scroll-margin-top:86px}
+
+/* ====== cracha B2B no hero ====== */
+.hero .cracha{display:inline-block;margin:0 0 24px;padding:9px 17px;
+  border:1px solid var(--linha);border-radius:999px;background:rgba(6,16,31,.5);
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:11.5px;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--ouro-claro)}
+@media(max-width:720px){.hero .cracha{font-size:10px;letter-spacing:.12em;padding:8px 13px;margin-bottom:18px}}
+
+/* ====== o que esta sangrando o lucro ====== */
+.sangria{background:var(--navy);border-top:1px solid var(--linha-fraca)}
+.sangria .wrap{padding-block:92px}
+.sangria h2{max-width:24ch}
+.dores{list-style:none;margin:50px 0 0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+.dores li{background:#0C1B33;border:1px solid var(--linha-fraca);border-radius:3px;padding:30px 26px 32px}
+.dores svg{display:block;width:30px;height:30px;color:var(--ouro);margin-bottom:22px}
+.dores b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+  font-size:1.14rem;line-height:1.24;letter-spacing:-.012em;color:var(--cream)}
+.dores p{margin:12px 0 0;font-size:15.5px;line-height:1.55;color:var(--aco)}
+@media(max-width:1020px){.dores{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.dores{grid-template-columns:1fr;gap:14px}.sangria .wrap{padding-block:64px}}
+
+/* ====== entregaveis reais (01) ====== */
+.entregas{margin:0}
+.entregas h3{margin:0 0 20px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+  font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#8A610E}
+.entregas ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.entregas li{display:flex;align-items:center;gap:20px;background:#FFFCF6;
+  border:1px solid var(--linha-clara);border-radius:3px;padding:20px 22px}
+.entregas .mk{flex:0 0 70px;height:54px;display:grid;place-items:center;
+  background:var(--navy);border-radius:2px}
+.entregas .mk svg{display:block;width:34px;height:34px;color:var(--ouro-claro)}
+.entregas b{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+  font-size:1.02rem;line-height:1.3;color:var(--tinta)}
+@media(max-width:560px){.entregas li{gap:16px;padding:16px 18px}.entregas .mk{flex-basis:58px;height:46px}}
+
+/* ====== resultados / antes e depois ====== */
+.resultados .casos{display:grid;gap:54px;margin-top:50px}
+.resultados .caso{display:grid;gap:30px;grid-template-columns:1.25fr 1fr;align-items:start}
+.resultados .par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.resultados .par figure{margin:0}
+.resultados .par img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.resultados .par figcaption{margin-top:9px;font-family:"Bricolage Grotesque",sans-serif;
+  font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:#8A610E}
+.resultados .texto h3{font-size:1.3rem;line-height:1.25;margin:0}
+.resultados .texto p{margin:12px 0 0;color:var(--tinta-2);font-size:1.02rem;line-height:1.6}
+.resultados .numeros{list-style:none;display:flex;flex-wrap:wrap;gap:30px;margin:24px 0 0;padding:0}
+.resultados .numeros b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:1.9rem;line-height:1;color:#8A610E;letter-spacing:-.03em}
+.resultados .numeros span{display:block;margin-top:7px;font-size:14px;color:var(--tinta-2);max-width:20ch}
+@media(max-width:900px){.resultados .caso{grid-template-columns:1fr;gap:22px}}
