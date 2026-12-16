@@ -183,7 +183,7 @@ h2{font-size:clamp(1.95rem,4vw,3rem);max-width:20ch;text-wrap:balance}
 .como .wrap{padding-bottom:56px}
 .fundo-escuro{background:var(--navy-deep);border-top:1px solid var(--linha-fraca)}
 /* mapa 3D em tela cheia */
-.mapa-cheio{width:100vw;margin-left:calc(50% - 50vw);min-height:90vh;position:relative;
+.mapa-cheio{width:100%;margin-left:0;min-height:90vh;position:relative;
   display:flex;flex-direction:column;
   background:radial-gradient(118% 76% at 50% 8%,#09213C 0%,#061324 62%,#04101F 100%)}
 .mapa-cheio .topo-mapa{padding-block:74px 0;position:relative;z-index:2}
@@ -387,3 +387,7 @@ section[id]{scroll-margin-top:86px}
   font-size:1.9rem;line-height:1;color:#8A610E;letter-spacing:-.03em}
 .resultados .numeros span{display:block;margin-top:7px;font-size:14px;color:var(--tinta-2);max-width:20ch}
 @media(max-width:900px){.resultados .caso{grid-template-columns:1fr;gap:22px}}
+
+/* a secao do mapa ja ocupa a largura toda sem 100vw,
+   que contava a barra de rolagem e abria 8px de rolagem lateral */
+body{overflow-x:clip}
