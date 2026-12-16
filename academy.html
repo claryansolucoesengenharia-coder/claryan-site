@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claryan Academy — Claryan Soluções &amp; Engenharia</title>
+<meta name="description" content="Receituário padronizado, ficha técnica e tabela de conversão, escritos a partir de receitas que já rodam em produção.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/cortina.js" defer></script>
+<style>
+/* entregas em cartao */
+.entregas{margin-top:52px}
+.grade-entregas{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.entrega{display:flex;gap:15px;align-items:flex-start;background:#EAE3D5;border:1px solid var(--linha-clara);
+  border-radius:14px;padding:20px 20px 22px;transition:transform .3s cubic-bezier(.2,.9,.25,1),border-color .3s,background .3s}
+.entrega:hover{transform:translateY(-3px);border-color:#B08A3C;background:#EFE8DB}
+.entrega b{font-family:"Bricolage Grotesque",sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;
+  color:#B08A3C;flex:0 0 auto;padding-top:2px}
+.entrega span{font-size:15.6px;line-height:1.46;color:var(--tinta)}
+.paraquem{margin-top:62px;max-width:72ch}
+.paraquem ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.paraquem li{padding:14px 0 14px 26px;border-top:1px solid var(--linha-clara);position:relative;
+  color:var(--tinta-2);font-size:1.02rem;line-height:1.5}
+.paraquem li::before{content:"";position:absolute;left:2px;top:25px;width:9px;height:1px;background:#B08A3C}
+@media(max-width:760px){.paraquem ul{grid-template-columns:1fr}}
+
+/* molduras verticais maiores */
+.reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.reel .moldura{border-radius:20px;box-shadow:0 30px 60px -34px rgba(0,0,0,.75)}
+.reel figcaption{margin-top:14px;font-size:13.5px}
+
+/* entradas suaves */
+.surge{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.8,.3,1)}
+.surge.entrou{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.surge{opacity:1;transform:none}}
+
+/* abertura em duas colunas com video */
+.duas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.vitrine{margin:0}
+.vitrine .moldura{position:relative;border-radius:18px;overflow:hidden;background:#15283F;aspect-ratio:4/5;
+  box-shadow:0 22px 48px -26px rgba(10,23,45,.5)}
+.vitrine video{width:100%;height:100%;object-fit:cover;display:block}
+.vitrine figcaption{margin-top:13px;font-size:14px;color:var(--tinta-2)}
+.fundo-escuro .vitrine figcaption{color:var(--aco)}
+@media(max-width:900px){.duas{grid-template-columns:1fr;gap:34px}.vitrine .moldura{aspect-ratio:16/10}}
+
+/* abas de entregaveis */
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.aba{border:1px solid var(--linha-clara);background:transparent;color:var(--tinta-2);border-radius:999px;
+  padding:10px 18px;font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;font-weight:500;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s}
+.aba:hover{border-color:#8A610E;color:var(--tinta)}
+.aba.on{background:var(--tinta);border-color:var(--tinta);color:var(--cream);font-weight:600}
+.abas-corpo{margin-top:26px;border-top:1px solid var(--linha-clara);padding-top:28px;min-height:230px}
+.painel-aba{animation:entra-aba .2s cubic-bezier(.2,.8,.3,1)}
+@keyframes entra-aba{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.painel-aba .chamada{font-family:"Bricolage Grotesque",sans-serif;font-size:1.22rem;font-weight:600;
+  color:var(--tinta);margin:0 0 18px;letter-spacing:-0.01em}
+.painel-aba ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 42px}
+.painel-aba li{position:relative;padding-left:22px;color:var(--tinta-2);font-size:1rem;line-height:1.5}
+.painel-aba li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:#8A610E}
+@media(max-width:760px){.painel-aba ul{grid-template-columns:1fr}}
+
+/* botoes do catalogo */
+.item .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.previa{border:1px solid var(--linha-clara);background:transparent;color:var(--tinta-2);border-radius:999px;
+  padding:11px 17px;font-family:"Bricolage Grotesque",sans-serif;font-size:14px;cursor:pointer;
+  transition:border-color .2s,color .2s}
+.previa:hover{border-color:#8A610E;color:var(--tinta)}
+
+/* modal da previa */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:22px}
+.modal[hidden]{display:none}
+.modal .fundo{position:absolute;inset:0;background:rgba(6,16,31,.72);backdrop-filter:blur(3px)}
+.modal .caixa{position:relative;background:var(--cream);color:var(--tinta);border-radius:18px;
+  width:min(560px,100%);max-height:86vh;overflow:auto;padding:34px 32px 30px;
+  box-shadow:0 40px 90px -30px rgba(6,16,31,.7);animation:entra-modal .26s cubic-bezier(.2,.9,.25,1)}
+@keyframes entra-modal{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.modal .fechar{position:absolute;top:12px;right:14px;border:0;background:none;font-size:28px;line-height:1;
+  color:var(--tinta-2);cursor:pointer;padding:6px 10px;border-radius:8px}
+.modal .fechar:hover{color:var(--tinta)}
+.modal .rot{font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;letter-spacing:.17em;
+  color:#8A610E;font-weight:600;margin-bottom:10px}
+.modal h3{font-size:1.52rem;margin:0 0 20px}
+.modal .escala{background:#E9E2D4;border-radius:12px;padding:16px 18px 12px;margin-bottom:22px}
+.modal .escala label{display:block;font-size:14.5px;color:var(--tinta-2);margin-bottom:10px}
+.modal .escala label b{color:var(--tinta);font-size:17px;font-family:"Bricolage Grotesque",sans-serif}
+.modal .escala input{width:100%;accent-color:#8A610E;cursor:pointer}
+.modal .reguas{display:flex;justify-content:space-between;font-size:11.5px;color:#8E8369;margin-top:4px;
+  font-family:"Bricolage Grotesque",sans-serif;letter-spacing:.06em}
+.ficha{width:100%;border-collapse:collapse;margin-bottom:24px}
+.ficha td{padding:10px 0;border-bottom:1px solid var(--linha-clara);font-size:15.5px;color:var(--tinta-2)}
+.ficha td.g{text-align:right;white-space:nowrap;color:var(--tinta);font-variant-numeric:tabular-nums}
+.ficha td.g b{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16.5px}
+.etapas-f{margin:0 0 18px;padding:0;list-style:none;counter-reset:e}
+.etapas-f li{display:flex;gap:14px;padding:9px 0;border-bottom:1px dashed var(--linha-clara);font-size:15px}
+.etapas-f li b{flex:0 0 108px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:var(--tinta)}
+.etapas-f li span{color:var(--tinta-2)}
+.nota-f{font-size:13.8px;color:#8E8369;line-height:1.5;margin:0}
+.telas{margin:0 0 24px;padding:0;list-style:none}
+.telas li{position:relative;padding:10px 0 10px 24px;border-bottom:1px solid var(--linha-clara);
+  font-size:15.5px;color:var(--tinta-2)}
+.telas li::before{content:"";position:absolute;left:0;top:1.15em;width:10px;height:1px;background:#8A610E}
+
+/* reels 9:16 */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.reel{margin:0}
+.reel .moldura{position:relative;border-radius:16px;overflow:hidden;background:#15283F;aspect-ratio:9/16}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.reel:hover video{transform:scale(1.05)}
+.reel figcaption{margin-top:12px;font-family:"Bricolage Grotesque",sans-serif;font-size:13px;
+  letter-spacing:.1em;color:var(--aco)}
+@media(max-width:760px){.reels{grid-template-columns:1fr;gap:28px}.reel .moldura{aspect-ratio:9/13}}
+
+/* antes e depois */
+.comparar{margin-top:62px;border-top:1px solid var(--linha);padding-top:38px}
+.comparar h3{font-size:1.5rem;margin:0 0 18px}
+.chaves{display:inline-flex;gap:4px;background:rgba(159,179,202,.1);border-radius:999px;padding:4px}
+.chave{border:0;background:transparent;color:var(--aco);border-radius:999px;padding:9px 24px;cursor:pointer;
+  font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;transition:background .22s,color .22s}
+.chave.on{background:var(--ouro);color:#06101F;font-weight:600}
+.lados{list-style:none;margin:26px 0 0;padding:0;max-width:58ch}
+.lados li{padding:14px 0;border-bottom:1px solid var(--linha-fraca)}
+.lados span{display:none;font-size:1.03rem;line-height:1.55}
+.lados.mostra-a .a,.lados.mostra-d .d{animation:entra-aba .2s cubic-bezier(.2,.8,.3,1)}
+.lados.mostra-a .a{display:block;color:#92A6BE}
+.lados.mostra-d .d{display:block;color:var(--cream)}
+.lados.mostra-d li{position:relative;padding-left:26px}
+.lados.mostra-d li::before{content:"";position:absolute;left:0;top:1.35em;width:12px;height:1px;background:var(--ouro)}
+
+/* ---- paginas de frente ---- */
+.capa{position:relative;overflow:hidden;background:var(--navy-deep);border-bottom:1px solid var(--linha-fraca)}
+.capa .foto{position:absolute;inset:0;background-size:cover;opacity:.52}
+.capa .veu{position:absolute;inset:0;background:linear-gradient(100deg,#06101F 0%,#06101FEC 42%,#06101FA8 68%,#06101F5C 100%)}
+.capa .wrap{position:relative;padding-top:96px;padding-bottom:92px}
+.capa h1{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:16ch;text-wrap:balance}
+.capa .rot{font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-size:13.5px;
+  letter-spacing:.16em;color:var(--ouro);margin-bottom:18px}
+.capa .lead{font-size:clamp(1.08rem,1.7vw,1.3rem);max-width:48ch;margin-top:24px;color:#DCD6C9}
+.voltar{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;color:var(--aco);
+  text-decoration:none;margin-bottom:26px}
+.voltar:hover{color:var(--ouro)}
+.bloco-listas{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px}
+.bloco-listas h2{font-size:1.65rem;margin-bottom:20px;max-width:none}
+.bloco-listas ul{list-style:none;margin:0;padding:0}
+.bloco-listas li{padding:13px 0 13px 26px;border-top:1px solid var(--linha-clara);position:relative;
+  color:var(--tinta-2);font-size:16.5px;line-height:1.45}
+.bloco-listas li::before{content:"";position:absolute;left:2px;top:24px;width:9px;height:1px;background:#B08A3C}
+.irmas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:46px}
+.irma{display:block;text-decoration:none;border:1px solid var(--linha);padding:26px 24px;border-radius:2px;
+  transition:border-color .18s,background .18s}
+.irma:hover{border-color:var(--ouro);background:#0D1E38}
+.irma b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.2rem;color:var(--cream)}
+.irma span{display:block;margin-top:8px;font-size:15.5px;color:var(--aco)}
+@media(max-width:860px){.bloco-listas{grid-template-columns:1fr;gap:34px}.irmas{grid-template-columns:1fr}}
+
+
+/* ---- marketing ---- */
+.servicos{border-top:1px solid var(--linha-clara);margin-top:8px}
+.srv{border-bottom:1px solid var(--linha-clara)}
+.srv button{width:100%;display:grid;grid-template-columns:62px 1fr 40px;gap:20px;align-items:center;
+  background:none;border:none;padding:26px 0;cursor:pointer;text-align:left;font-family:inherit}
+.srv .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;color:#B08A3C}
+.srv .nom{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.42rem;
+  letter-spacing:-0.02em;color:var(--tinta)}
+.srv .mais{justify-self:end;width:34px;height:34px;border:1px solid var(--linha-clara);border-radius:50%;
+  position:relative;transition:border-color .18s,transform .3s cubic-bezier(.2,.9,.3,1)}
+.srv .mais::before,.srv .mais::after{content:"";position:absolute;left:50%;top:50%;background:#8A610E;
+  transform:translate(-50%,-50%)}
+.srv .mais::before{width:13px;height:1.5px}
+.srv .mais::after{width:1.5px;height:13px;transition:opacity .2s}
+.srv.on .mais{border-color:var(--ouro);transform:rotate(90deg)}
+.srv.on .mais::after{opacity:0}
+.srv button:hover .nom{color:#000}
+.srv .txt{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.2,.9,.3,1)}
+.srv .txt p{margin:0 0 26px;padding-left:82px;max-width:62ch;color:var(--tinta-2)}
+@media(max-width:620px){.srv button{grid-template-columns:40px 1fr 34px;gap:12px}.srv .txt p{padding-left:52px}
+  .srv .nom{font-size:1.2rem}}
+
+.trilha{margin-top:40px;display:flex;gap:18px;overflow-x:auto;padding-bottom:18px;scroll-snap-type:x mandatory}
+.trilha::-webkit-scrollbar{height:4px}
+.trilha::-webkit-scrollbar-track{background:#1A3050}
+.trilha::-webkit-scrollbar-thumb{background:var(--ouro)}
+.passo-c{flex:0 0 300px;scroll-snap-align:start;border:1px solid var(--linha);padding:30px 26px 34px;border-radius:2px}
+.passo-c b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.4rem;
+  color:var(--ouro);line-height:1;letter-spacing:-0.04em}
+.passo-c h3{font-size:1.24rem;margin:18px 0 10px}
+.passo-c p{margin:0;color:var(--aco);font-size:15.5px;line-height:1.5}
+.dica{font-size:14.5px;color:var(--aco);margin-top:14px}
+
+/* ---- loja ---- */
+.aviso{display:inline-block;font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-size:13px;
+  letter-spacing:.1em;color:#8A610E;border:1px solid #D4C3A0;padding:9px 16px;border-radius:2px;margin-bottom:34px}
+.grupo{margin-top:16px}
+.grupo + .grupo{margin-top:76px}
+.grupo h2{font-size:1.9rem;margin-bottom:10px}
+.grupo .nota{color:var(--tinta-2);max-width:60ch;margin-bottom:34px}
+.vitrine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.item{display:flex;flex-direction:column;background:#FFFDF8;border:1px solid #DED3BE;border-radius:2px;overflow:hidden}
+.item .capa-img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--navy)}
+.item .corpo{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.item h3{font-size:1.24rem;letter-spacing:-0.02em;margin-bottom:10px}
+.item .desc{color:var(--tinta-2);font-size:15.5px;line-height:1.5;margin:0 0 20px;flex:1}
+.item .preco{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;
+  color:var(--tinta);letter-spacing:-0.03em;margin-bottom:16px}
+.item .preco small{font-family:"Newsreader",serif;font-weight:400;font-size:15px;color:var(--tinta-2);letter-spacing:0}
+.item .btn{text-align:center;font-size:15.5px;padding:13px 18px}
+@media(max-width:1000px){.vitrine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.vitrine{grid-template-columns:1fr}}
+
+.item{position:relative}
+.selo-dev{position:absolute;top:12px;left:12px;z-index:2;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;padding:6px 10px;border-radius:2px;
+  background:rgba(10,23,45,.88);color:#D9A54A;border:1px solid rgba(217,165,74,.5)}
+.preco.bloq{color:#7E93AC;letter-spacing:.06em}
+.preco.bloq em{display:block;font-style:normal;font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7E93AC;margin-top:4px}
+.btn.travado{cursor:not-allowed;opacity:.55;background:transparent;color:#7E93AC;
+  border:1px solid rgba(126,147,172,.45);pointer-events:none}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="img/marca.png" alt=""><span class="nome">CLARYAN<small>SOLUÇÕES &amp; ENGENHARIA</small></span></a>
+    <nav class="nav">
+      <a href="index.html#hub">A Claryan</a>
+      <a href="index.html#frentes">Frentes</a>
+      <a href="index.html#como">Como funciona</a>
+      <a href="index.html#mapa">Onde atuamos</a>
+      <a href="index.html#chef">O Chef</a>
+      <a href="index.html#diagnostico">Diagnóstico</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="capa">
+  <div class="foto" style="background-image:url(img/f2.jpg);background-position:50% 46%"></div>
+  <div class="veu"></div>
+  <div class="wrap">
+    <a class="voltar" href="index.html">&larr; Voltar para a Claryan</a>
+    <div class="rot">MATERIAL TÉCNICO</div>
+    <h1>O processo no papel, para a equipe consultar todo dia</h1>
+    <p class="lead">Receituário padronizado, ficha técnica e tabela de conversão, escritos a partir de receitas que já rodam em produção.</p>
+  </div>
+</section>
+
+<section class="claro">
+  <div class="wrap">
+    <div style="max-width:70ch"><p>A Academy é o conhecimento da consultoria em forma de material. Serve para padronizar sem contratar o trabalho presencial inteiro, e para manter o padrão depois que ele acabou.</p><p>Cada ficha traz peso, tempo, temperatura e modo de fazer de cada etapa, com o rendimento escalado de 1 a 10 quilos de farinha. Nada de receita genérica de internet.</p></div>
+    <div class="entregas">
+      <div class="marcador"><i>(A)</i><s></s>O que entra</div>
+      <div class="grade-entregas"><div class="entrega"><b>01</b><span>E-books técnicos de panificação e confeitaria</span></div><div class="entrega"><b>02</b><span>Receituário padronizado, uma ficha por produto</span></div><div class="entrega"><b>03</b><span>Peso, tempo, temperatura e modo de fazer de cada etapa</span></div><div class="entrega"><b>04</b><span>Tabela de conversão de rendimento, de 1 a 10 quilos de farinha</span></div><div class="entrega"><b>05</b><span>Material pronto para imprimir e deixar na bancada</span></div></div>
+    </div>
+    <div class="paraquem">
+      <div class="marcador"><i>(B)</i><s></s>Para quem é</div>
+      <ul><li>Padaria que quer padronizar sem contratar consultoria inteira</li><li>Equipe que precisa do processo no papel, todo dia</li><li>Quem já fez consultoria e quer manter o padrão</li><li>Padeiro que está montando a própria produção</li></ul>
+    </div>
+  </div>
+</section>
+<section class="claro" style="padding-top:0"><div class="wrap" style="padding-top:0"><div class="aviso">MATERIAIS EM DESENVOLVIMENTO · PREÇO E DATA DE LANÇAMENTO A DEFINIR</div><div class="grupo"><h2>Material técnico</h2><p class="nota">E-books e receituários em PDF, entregues na hora da compra.</p><div class="vitrine"><article class="item"><span class="selo-dev">Em desenvolvimento</span><img class="capa-img" src="img/ac-panificacao.jpg" alt="Capa de Panificação Aplicada"><div class="corpo"><h3>Panificação Aplicada</h3><p class="desc">Massa, fermentação, forno e os erros que mudam o pão antes dele assar. Com ficha técnica de cada processo.</p><div class="preco bloq">R$ &bull;&bull;&bull;<em>a definir</em></div><div class="acoes"><span class="btn travado" aria-disabled="true">Em desenvolvimento</span><button type="button" class="previa" data-tipo="pdf" data-nome="Panificação Aplicada">Ver prévia</button></div></div></article><article class="item"><span class="selo-dev">Em desenvolvimento</span><img class="capa-img" src="img/ac-confeitaria.jpg" alt="Capa de Confeitaria de Produção"><div class="corpo"><h3>Confeitaria de Produção</h3><p class="desc">Bolos, recheios e coberturas feitos em escala, com rendimento calculado e custo por quilo.</p><div class="preco bloq">R$ &bull;&bull;&bull;<em>a definir</em></div><div class="acoes"><span class="btn travado" aria-disabled="true">Em desenvolvimento</span><button type="button" class="previa" data-tipo="pdf" data-nome="Confeitaria de Produção">Ver prévia</button></div></div></article><article class="item"><span class="selo-dev">Em desenvolvimento</span><img class="capa-img" src="img/ac-caseiras.jpg" alt="Capa de Quitanda de Vitrine"><div class="corpo"><h3>Quitanda de Vitrine</h3><p class="desc">40 receitas caseiras padronizadas, com peso, tempo e temperatura, prontas para imprimir.</p><div class="preco bloq">R$ &bull;&bull;&bull;<em>a definir</em></div><div class="acoes"><span class="btn travado" aria-disabled="true">Em desenvolvimento</span><button type="button" class="previa" data-tipo="pdf" data-nome="Quitanda de Vitrine">Ver prévia</button></div></div></article></div></div><div class="grupo"><h2>Sistemas</h2><p class="nota">Programas da Claryan para rodar a produção no dia a dia. Assinatura mensal, sem fidelidade.</p><div class="vitrine"><article class="item"><span class="selo-dev">Em desenvolvimento</span><img class="capa-img" src="img/ac-prepesagem.jpg" alt="Capa de Claryan Pré-Pesagem"><div class="corpo"><h3>Claryan Pré-Pesagem</h3><p class="desc">Pesagem guiada pela ficha técnica, direto na bancada. O padeiro chega e já produz.</p><div class="preco bloq">R$ &bull;&bull;&bull;<em>a definir</em></div><div class="acoes"><span class="btn travado" aria-disabled="true">Em desenvolvimento</span><button type="button" class="previa" data-tipo="sistema" data-nome="Claryan Pré-Pesagem">Ver prévia</button></div></div></article><article class="item"><span class="selo-dev">Em desenvolvimento</span><img class="capa-img" src="img/ac-preco.jpg" alt="Capa de Claryan Preço Certo"><div class="corpo"><h3>Claryan Preço Certo</h3><p class="desc">Custo real por produto e formação de preço com a margem que você define.</p><div class="preco bloq">R$ &bull;&bull;&bull;<em>a definir</em></div><div class="acoes"><span class="btn travado" aria-disabled="true">Em desenvolvimento</span><button type="button" class="previa" data-tipo="sistema" data-nome="Claryan Preço Certo">Ver prévia</button></div></div></article><article class="item"><span class="selo-dev">Em desenvolvimento</span><img class="capa-img" src="img/ac-producao.jpg" alt="Capa de Claryan Produção"><div class="corpo"><h3>Claryan Produção</h3><p class="desc">Programação por turno e controle de perda diária, com histórico para planejar o pico.</p><div class="preco bloq">R$ &bull;&bull;&bull;<em>a definir</em></div><div class="acoes"><span class="btn travado" aria-disabled="true">Em desenvolvimento</span><button type="button" class="previa" data-tipo="sistema" data-nome="Claryan Produção">Ver prévia</button></div></div></article><article class="item"><span class="selo-dev">Em desenvolvimento</span><img class="capa-img" src="img/ac-pdv.jpg" alt="Capa de Claryan PDV"><div class="corpo"><h3>Claryan PDV</h3><p class="desc">Frente de caixa ligada à produção, com baixa automática de insumo a cada venda.</p><div class="preco bloq">R$ &bull;&bull;&bull;<em>a definir</em></div><div class="acoes"><span class="btn travado" aria-disabled="true">Em desenvolvimento</span><button type="button" class="previa" data-tipo="sistema" data-nome="Claryan PDV">Ver prévia</button></div></div></article></div></div></div></section><div class="modal" id="modal" hidden><div class="fundo" data-fechar></div><div class="caixa" role="dialog" aria-modal="true" aria-labelledby="mtit"><button type="button" class="fechar" data-fechar aria-label="Fechar">&times;</button><div class="mcorpo" id="mcorpo"></div></div></div><template id="tpl-pdf"><div class="rot">AMOSTRA DE FICHA TÉCNICA</div><h3 id="mtit">Pão francês de bancada</h3><div class="escala"><label for="kg">Rendimento sobre <b id="kgv">1</b> kg de farinha</label><input id="kg" type="range" min="1" max="10" step="1" value="1"><div class="reguas"><span>1 kg</span><span>5 kg</span><span>10 kg</span></div></div><table class="ficha"><tbody><tr data-g="1000"><td>Farinha de trigo</td><td class="g"><b>1000</b> g</td></tr><tr data-g="600"><td>Água gelada</td><td class="g"><b>600</b> g</td></tr><tr data-g="20"><td>Sal refinado</td><td class="g"><b>20</b> g</td></tr><tr data-g="10"><td>Fermento biológico seco</td><td class="g"><b>10</b> g</td></tr><tr data-g="5"><td>Melhorador</td><td class="g"><b>5</b> g</td></tr><tr data-g="15"><td>Açúcar</td><td class="g"><b>15</b> g</td></tr></tbody></table><div class="rot">PROCESSO</div><ol class="etapas-f"><li><b>Mistura</b><span>8 min em velocidade 1 + 6 min em velocidade 2</span></li><li><b>Descanso</b><span>15 min coberto, 26 °C</span></li><li><b>Divisão</b><span>Peso da peça: 55 g</span></li><li><b>Fermentação</b><span>60 a 75 min a 28 °C, 80% de umidade</span></li><li><b>Forno</b><span>230 °C com vapor nos 10 primeiros segundos, 14 a 16 min</span></li></ol><p class="nota-f">Cada ficha do receituário vem assim: peso em grama, tempo, temperatura e o rendimento já escalado de 1 a 10 quilos de farinha.</p></template><template id="tpl-sis"><div class="rot">PRINCIPAIS TELAS</div><h3 id="mtit2"></h3><ul class="telas"></ul><span class="btn travado" id="wasis" aria-disabled="true">Em desenvolvimento</span></template><script>window.__SIS={"Claryan Pré-Pesagem": ["Lista do dia por turno, já pesada em gramas", "Bip da balança confirma cada ingrediente", "Alerta quando falta insumo para a fornada", "Histórico de quem pesou e a que horas"], "Claryan Preço Certo": ["Custo por quilo atualizado a cada nota de compra", "Margem definida por você, preço calculado na hora", "Comparativo do preço praticado com o preço ideal", "Relatório dos produtos que estão dando prejuízo"], "Claryan Produção": ["Programação da fornada por turno e por dia da semana", "Lançamento de perda direto na bancada", "Histórico para planejar pico de fim de ano", "Comparativo de produzido contra vendido"], "Claryan PDV": ["Frente de caixa simples, treina em um turno", "Baixa automática de insumo a cada venda", "Fechamento de caixa com conferência de sangria", "Venda por peso integrada à balança do balcão"]};window.__WA="https://wa.me/5531981072237";</script>
+
+<section class="fecho">
+  <div class="wrap">
+    <h2>Quer o receituário da sua padaria padronizado?</h2>
+    <p class="intro sub">A primeira conversa é por WhatsApp e não custa nada. Se fizer sentido para os dois lados, a gente marca o diagnóstico.</p>
+    <a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">Falar com a Claryan no WhatsApp</a>
+    <div class="irmas"><a class="irma" href="consultoria.html"><b>Claryan Consultoria</b><span>Processo, custo, layout e equipe treinada no turno.</span></a><a class="irma" href="marketing-digital.html"><b>Claryan Marketing Digital</b><span>Conteúdo, identidade e divulgação do que mudou na vitrine.</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Claryan Soluções &amp; Engenharia · Consultoria em panificação e confeitaria · Atendimento em todo o Brasil</div>
+    <div><a href="https://www.instagram.com/claryan.solucoes" target="_blank" rel="noopener">@claryan.solucoes</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var alvos = document.querySelectorAll("section h2, .item, .passo-c, .srv, .reel, .vitrine, .abas-corpo, .entrega, .paraquem");
+  if (calmo || !alvos.length || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("entrou"); io.unobserve(e.target); } });
+  }, {rootMargin:"0px 0px -10% 0px", threshold:0.08});
+  alvos.forEach(function(el){ el.classList.add("surge"); io.observe(el); });
+})();
+</script><script>
+(function(){
+  var modal = document.getElementById("modal");
+  if (!modal) return;
+  var corpo = document.getElementById("mcorpo");
+  var antes = null;
+
+  function abrir(){ modal.hidden = false; document.body.style.overflow = "hidden";
+                    var f = modal.querySelector(".fechar"); if (f) f.focus(); }
+  function fechar(){ modal.hidden = true; document.body.style.overflow = ""; corpo.innerHTML = "";
+                     if (antes) antes.focus(); }
+
+  modal.addEventListener("click", function(e){ if (e.target.hasAttribute("data-fechar")) fechar(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) fechar(); });
+
+  function montarPdf(){
+    corpo.appendChild(document.getElementById("tpl-pdf").content.cloneNode(true));
+    var faixa = corpo.querySelector("#kg"), vis = corpo.querySelector("#kgv");
+    var linhas = corpo.querySelectorAll(".ficha tr");
+    function recalcular(){
+      var kg = +faixa.value;
+      vis.textContent = kg;
+      linhas.forEach(function(tr){
+        var base = +tr.getAttribute("data-g");
+        var total = base * kg;
+        var b = tr.querySelector("b");
+        var txt, un;
+        if (total >= 1000) {
+          txt = (total / 1000).toFixed(3).replace(/0+$/, "").replace(/\.$/, "").replace(".", ",");
+          un = " kg";
+        } else { txt = String(total); un = " g"; }
+        b.textContent = txt;
+        tr.querySelector(".g").lastChild.textContent = un;
+      });
+    }
+    faixa.addEventListener("input", recalcular);
+    recalcular();
+  }
+
+  function montarSistema(nome){
+    corpo.appendChild(document.getElementById("tpl-sis").content.cloneNode(true));
+    corpo.querySelector("#mtit2").textContent = nome;
+    var ul = corpo.querySelector(".telas");
+    (window.__SIS[nome] || []).forEach(function(t){
+      var li = document.createElement("li"); li.textContent = t; ul.appendChild(li);
+    });
+    corpo.querySelector("#wasis").href =
+      window.__WA + "?text=" + encodeURIComponent("Oi! Queria testar o " + nome + " da Claryan.");
+  }
+
+  document.querySelectorAll(".previa").forEach(function(b){
+    b.addEventListener("click", function(){
+      antes = b;
+      corpo.innerHTML = "";
+      if (b.getAttribute("data-tipo") === "pdf") montarPdf();
+      else montarSistema(b.getAttribute("data-nome"));
+      abrir();
+    });
+  });
+})();
+</script>
+</body>
+</html>
