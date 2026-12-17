@@ -8,7 +8,6 @@ function iniciar(D) {
   const palco = document.getElementById("palco3d");
   const tela  = document.getElementById("tela3d");
   const cartao = document.getElementById("cartao3d");
-  const rotulos = document.getElementById("rotulos3d");
   if (!palco || !tela) return;
 
   const CIANO = 0x38bdf8, CIANO_F = 0x7dd3fc, OURO = 0xd99a3d, OURO_C = 0xf0c27b, CREME = 0xf3eee4;
@@ -130,31 +129,6 @@ function iniciar(D) {
   });
   cena.add(territorio);
 
-  /* ---------- siglas gravadas no relevo ---------- */
-  if (D.siglas && D.siglas.length) {
-    const grupoSig = new THREE.Group();
-    D.siglas.forEach(u => {
-      const cv = document.createElement("canvas");
-      cv.width = 256; cv.height = 128;
-      const g2 = cv.getContext("2d");
-      g2.clearRect(0, 0, 256, 128);
-      g2.font = "700 74px 'Bricolage Grotesque', system-ui, sans-serif";
-      g2.textAlign = "center"; g2.textBaseline = "middle";
-      g2.fillStyle = "#7DD3FC";
-      g2.fillText(u.s, 128, 66);
-      const tex = new THREE.CanvasTexture(cv);
-      tex.anisotropy = 4;
-      const pl = new THREE.Mesh(
-        new THREE.PlaneGeometry(3.4, 1.7),
-        new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.4,
-          depthWrite: false, blending: THREE.AdditiveBlending }));
-      pl.rotation.x = -Math.PI / 2;
-      pl.position.set(mx(u.x), ESPESSURA + 0.05, mz(u.y));
-      grupoSig.add(pl);
-    });
-    cena.add(grupoSig);
-  }
-
   /* ---------- varredura de luz ---------- */
   const scan = new THREE.Mesh(
     new THREE.PlaneGeometry(130, 5.5),
@@ -215,7 +189,7 @@ function iniciar(D) {
     c._pos = new THREE.Vector3(x, yTopo, z);
   });
 
-  /* ---------- cartao e rotulos ---------- */
+  /* ---------- painel lateral ---------- */
   const telaV = new THREE.Vector3();
   let sel = null;
   function ponto2d(v3) {
@@ -223,30 +197,67 @@ function iniciar(D) {
     const r = tela.getBoundingClientRect();
     return [(telaV.x * 0.5 + 0.5) * r.width, (-telaV.y * 0.5 + 0.5) * r.height, telaV.z];
   }
+  /* "Padaria X: fez isso" -> cabeca e resumo; sem dois-pontos, so resumo */
+  function partes(c) {
+    const m = /^([^:]{3,64}):\s*(.+)$/.exec(c.d || "");
+    return m ? { cab: m[1].trim(), res: m[2].trim() } : { cab: "", res: (c.d || "").trim() };
+  }
+  function nivel(c) { return c.hub ? "Base da operação" : c.polo ? "Polo com retorno" : "Cidade atendida"; }
+
   function abrir(c, malha) {
     sel = malha;
-    cartao.querySelector(".uf").textContent = c.uf;
-    cartao.querySelector("h3").textContent = c.n;
-    cartao.querySelector("p").textContent = c.d;
-    cartao.querySelector(".selo").textContent = c.hub ? "Base da operação" : c.polo ? "Polo com retorno" : "Cidade atendida";
+    const { cab, res } = partes(c);
+    cartao.querySelector(".uf").textContent = c.n + " – " + c.uf;
+    const h3 = cartao.querySelector("h3");
+    h3.textContent = cab;
+    h3.hidden = !cab;
+    cartao.querySelector("p").textContent = res;
+    cartao.querySelector(".selo").textContent = nivel(c);
     cartao.classList.add("ver");
   }
   function fechar() { sel = null; cartao.classList.remove("ver"); }
   cartao.querySelector(".x").addEventListener("click", fechar);
 
-  /* rotulos dos polos, em HTML */
-  const marcas = D.cidades.filter(c => c.polo).map(c => {
-    const el = document.createElement("span");
-    el.className = "rot3d";
-    el.textContent = c.n;
-    rotulos.appendChild(el);
-    return { c, el };
-  });
+  const ray = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+
+  /* ---------- hover (so em quem tem mouse) ---------- */
+  const dica = document.getElementById("dica3d");
+  const temMouse = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  let sobre = null;
+  if (dica && temMouse) {
+    tela.addEventListener("pointermove", e => {
+      const r = tela.getBoundingClientRect();
+      mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      ray.setFromCamera(mouse, cam);
+      const hit = ray.intersectObjects(alvos, false)[0];
+      const alvo = hit ? hit.object : null;
+      if (alvo !== sobre) {
+        sobre = alvo;
+        if (!alvo) dica.classList.remove("ver");
+        else {
+          const c = alvo.userData.cidade, pr = partes(c);
+          dica.innerHTML = "";
+          const t = document.createElement("b"); t.textContent = c.n + " – " + c.uf; dica.appendChild(t);
+          if (pr.cab) { const q = document.createElement("i"); q.textContent = pr.cab; dica.appendChild(q); }
+          const u = document.createElement("span"); u.textContent = pr.res; dica.appendChild(u);
+          dica.classList.add("ver");
+        }
+      }
+      if (alvo) {
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        dica.style.left = Math.min(Math.max(x, 12), r.width - 12) + "px";
+        dica.style.top = (y - 16) + "px";
+        dica.classList.toggle("esq", x > r.width - 240);
+      }
+      tela.style.cursor = alvo ? "pointer" : "";
+    });
+    tela.addEventListener("pointerleave", () => { sobre = null; dica.classList.remove("ver"); });
+  }
 
   /* ---------- clique nos pinos ---------- */
-  const ray = new THREE.Raycaster();
   ray.params.Points = { threshold: 1 };
-  const mouse = new THREE.Vector2();
   let baixouEm = null;
   tela.addEventListener("pointerdown", e => { baixouEm = [e.clientX, e.clientY]; });
   tela.addEventListener("pointerup", e => {
@@ -289,11 +300,6 @@ function iniciar(D) {
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; },
     { threshold: 0.01 }).observe(palco);
 
-  /* contagem */
-  const nc = document.getElementById("n3dCid"), nu = document.getElementById("n3dUf");
-  if (nc) nc.textContent = D.cidades.length;
-  if (nu) nu.textContent = new Set(D.cidades.map(c => c.uf)).size + " estados";
-
   const relogio = new THREE.Clock();
   let tempo = 0;
   function quadro() {
@@ -318,18 +324,12 @@ function iniciar(D) {
 
     ctrl.update();
 
-    /* rotulos e cartao acompanham a camera */
-    marcas.forEach(({ c, el }) => {
-      const [sx, sy, sz] = ponto2d(c._pos);
-      if (sz > 1) { el.style.opacity = 0; return; }
-      el.style.transform = `translate(${sx + 14}px, ${sy - 9}px)`;
-      el.style.opacity = 0.92;
+    /* destaque do pino sob o mouse e do selecionado */
+    const pulso = calmo ? 1 : 1 + Math.sin(t * 4.2) * 0.07;
+    alvos.forEach(a => {
+      const quer = a === sobre ? 1.5 * pulso : a === sel ? 1.32 : 1;
+      a.scale.setScalar(a.scale.x + (quer - a.scale.x) * 0.22);
     });
-    if (sel) {
-      const [sx, sy, sz] = ponto2d(sel.position);
-      cartao.style.transform = `translate(calc(${sx}px - 50%), calc(${sy}px - 116%))`;
-      cartao.style.opacity = sz > 1 ? 0 : 1;
-    }
 
     rend.render(cena, cam);
   }
