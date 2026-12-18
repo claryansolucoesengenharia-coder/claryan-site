@@ -21,7 +21,7 @@ function iniciar(D) {
 
   /* ---------- cena ---------- */
   const cena = new THREE.Scene();
-  cena.fog = new THREE.Fog(0x061324, 70, 185);
+  cena.fog = new THREE.Fog(0x061324, 95, 250);
 
   const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
   const CAM0 = new THREE.Vector3(0, 62, 74);
@@ -33,8 +33,8 @@ function iniciar(D) {
   const ctrl = new OrbitControls(cam, tela);
   ctrl.enableDamping = true;
   ctrl.dampingFactor = 0.07;
-  ctrl.minDistance = 34;
-  ctrl.maxDistance = 190;
+  ctrl.minDistance = 46;   /* perto: cabe uma regiao na tela */
+  ctrl.maxDistance = 150;  /* longe: o Brasil inteiro com folga, sem sumir na nevoa */
   ctrl.maxPolarAngle = Math.PI * 0.49;   /* nao deixa passar por baixo do chao */
   ctrl.minPolarAngle = 0.12;
   ctrl.autoRotate = !calmo;
