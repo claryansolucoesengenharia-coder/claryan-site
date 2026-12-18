@@ -358,7 +358,7 @@ footer a:hover{text-decoration:underline}
 /* ====== rolagem suave ate as ancoras ====== */
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-section[id]{scroll-margin-top:86px}
+section[id],[id]{scroll-margin-top:clamp(84px,9vh,108px)}
 
 /* ====== cracha B2B no hero ====== */
 .hero .cracha{display:inline-block;margin:0 0 24px;padding:9px 17px;
@@ -372,8 +372,36 @@ section[id]{scroll-margin-top:86px}
 .sangria .wrap{padding-block:92px}
 .sangria h2{max-width:24ch}
 .dores{list-style:none;margin:50px 0 0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
-.dores li{background:#0C1B33;border:1px solid var(--linha-fraca);border-radius:3px;padding:30px 26px 32px}
+.dores li{perspective:900px}
+.dores .dor-abre{display:block;width:100%;text-align:left;cursor:pointer;
+  background:linear-gradient(168deg,#13264180,#0A1730 62%),#0C1B33;
+  border:1px solid rgba(125,211,252,.16);border-radius:10px;padding:30px 26px 26px;
+  box-shadow:0 1px 0 rgba(173,214,255,.09) inset,0 18px 34px -26px #000,0 2px 0 -1px rgba(0,0,0,.5);
+  transition:transform .26s cubic-bezier(.2,.7,.3,1),box-shadow .26s,border-color .26s;
+  transform-style:preserve-3d;font:inherit;color:inherit}
+.dores .dor-abre:hover,.dores .dor-abre:focus-visible{
+  transform:translateY(-7px) rotateX(3.5deg);border-color:rgba(217,154,61,.5);
+  box-shadow:0 1px 0 rgba(173,214,255,.16) inset,0 34px 54px -28px #000,0 0 0 1px rgba(217,154,61,.14)}
+.dores .mais{display:inline-block;margin-top:18px;font-family:"Bricolage Grotesque",sans-serif;
+  font-size:12.5px;letter-spacing:.07em;color:var(--ouro-claro);opacity:.82}
+.dores .dor-abre:hover .mais{opacity:1}
 .dores svg{display:block;width:30px;height:30px;color:var(--ouro);margin-bottom:22px}
+
+/* janela do gargalo */
+.dor-modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;
+  background:rgba(4,11,22,.78);backdrop-filter:blur(5px)}
+.dor-modal[hidden]{display:none}
+.dor-cx{max-width:620px;width:100%;max-height:86vh;overflow:auto;background:#0C1B33;
+  border:1px solid rgba(217,154,61,.4);border-radius:12px;padding:34px 34px 30px;
+  box-shadow:0 40px 90px -40px #000}
+.dor-cx h3{margin:0 0 16px;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.18;color:var(--cream)}
+.dor-corpo p{margin:0 0 14px;font-size:16px;line-height:1.62;color:var(--aco)}
+.dor-corpo p:last-child{margin-bottom:0}
+.dor-fecha{margin-top:26px;height:42px;padding:0 24px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(217,154,61,.55);background:transparent;color:var(--ouro-claro);
+  font-family:"Bricolage Grotesque",sans-serif;font-size:14px;letter-spacing:.04em;transition:background .2s}
+.dor-fecha:hover{background:rgba(217,154,61,.12)}
+@media(max-width:560px){.dor-cx{padding:26px 22px 24px}}
 .dores b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
   font-size:1.14rem;line-height:1.24;letter-spacing:-.012em;color:var(--cream)}
 .dores p{margin:12px 0 0;font-size:15.5px;line-height:1.55;color:var(--aco)}
@@ -423,3 +451,34 @@ section[id]{scroll-margin-top:86px}
 /* a secao do mapa ja ocupa a largura toda sem 100vw,
    que contava a barra de rolagem e abria 8px de rolagem lateral */
 body{overflow-x:clip}
+
+
+/* ====== diagnostico em passos ====== */
+.form-app{margin-top:38px;display:grid;gap:16px;max-width:860px}
+.passo-cx{background:#0C1B33;border:1px solid rgba(125,211,252,.16);border-radius:12px;
+  padding:26px 26px 28px;box-shadow:0 1px 0 rgba(173,214,255,.07) inset,0 16px 30px -26px #000}
+.passo-cx > header{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.passo-cx .pc-n{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(217,154,61,.14);border:1px solid rgba(217,154,61,.5);color:var(--ouro-claro);
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13px}
+.passo-cx > header h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+  font-size:15px;letter-spacing:.02em;color:var(--cream)}
+.passo-cx .q + .q{margin-top:24px}
+.form-app .envio{margin-top:8px}
+@media(max-width:560px){.passo-cx{padding:22px 18px 24px}}
+
+
+/* ====== rodape ====== */
+footer .pe{display:block;text-align:center;padding-block:52px 46px}
+.pe-sobre{margin:0 auto;max-width:62ch;font-size:14.5px;line-height:1.6;color:var(--aco)}
+.pe-redes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 46px;margin:30px 0 28px}
+.pe-bloco{display:flex;align-items:center;gap:12px}
+.pe-rot{font-family:"Bricolage Grotesque",sans-serif;font-size:12px;letter-spacing:.15em;
+  text-transform:uppercase;color:#7E93AC}
+.pe-bloco a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--linha);color:var(--aco);transition:color .2s,border-color .2s,background .2s}
+.pe-bloco a:hover{color:var(--navy);background:var(--ouro);border-color:var(--ouro)}
+.pe-bloco svg{width:18px;height:18px;display:block}
+.pe-cred{margin:0;font-size:13px;color:#7E93AC}
+.pe-dir{margin:8px 0 0;font-size:12.5px;color:#64788F}
+@media(max-width:560px){.pe-redes{flex-direction:column;align-items:center;gap:18px}}

@@ -122,14 +122,31 @@
 .chave{border:0;background:transparent;color:var(--aco);border-radius:999px;padding:9px 24px;cursor:pointer;
   font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;transition:background .22s,color .22s}
 .chave.on{background:var(--ouro);color:#06101F;font-weight:600}
-.lados{list-style:none;margin:26px 0 0;padding:0;max-width:58ch}
-.lados li{padding:14px 0;border-bottom:1px solid var(--linha-fraca)}
-.lados span{display:none;font-size:1.03rem;line-height:1.55}
-.lados.mostra-a .a,.lados.mostra-d .d{animation:entra-aba .2s cubic-bezier(.2,.8,.3,1)}
-.lados.mostra-a .a{display:block;color:#92A6BE}
-.lados.mostra-d .d{display:block;color:var(--cream)}
-.lados.mostra-d li{position:relative;padding-left:26px}
-.lados.mostra-d li::before{content:"";position:absolute;left:0;top:1.35em;width:12px;height:1px;background:var(--ouro)}
+.mk-comp h2{margin-bottom:34px}
+.comp-par{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:stretch}
+.comp-cx{border-radius:14px;padding:34px 32px 36px;border:1px solid var(--linha-fraca)}
+.comp-cx.antes{background:#0B1729;color:#8498B0}
+.comp-cx.depois{background:linear-gradient(168deg,#16294780,#0C1B33 60%),#0C1B33;
+  border-color:rgba(217,154,61,.45);box-shadow:0 26px 54px -34px #000,0 0 0 1px rgba(217,154,61,.1)}
+.comp-rot{display:inline-block;margin-bottom:22px;font-family:"Bricolage Grotesque",sans-serif;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.comp-cx.antes .comp-rot{color:#6E8299}
+.comp-cx.depois .comp-rot{color:var(--ouro-claro)}
+.comp-cx ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.comp-cx li{padding:17px 0;font-size:1.1rem;line-height:1.45;border-top:1px solid var(--linha-fraca)}
+.comp-cx li:first-child{border-top:0;padding-top:0}
+.comp-cx.depois li{color:var(--cream);padding-left:24px;position:relative}
+.comp-cx.depois li::before{content:"";position:absolute;left:0;top:calc(.72em + 17px);
+  width:13px;height:1px;background:var(--ouro)}
+.comp-cx.depois li:first-child::before{top:.72em}
+.comp-seta{display:grid;place-items:center;color:var(--ouro);opacity:.75}
+.comp-seta svg{width:30px;height:30px}
+@media(max-width:860px){
+  .comp-par{grid-template-columns:1fr;gap:16px}
+  .comp-seta{transform:rotate(90deg);padding:2px 0}
+  .comp-cx{padding:26px 22px 28px}
+  .comp-cx li{font-size:1.02rem;padding:14px 0}
+}
 
 /* ---- paginas de frente ---- */
 .capa{position:relative;overflow:hidden;background:var(--navy-deep);border-bottom:1px solid var(--linha-fraca)}
@@ -324,12 +341,13 @@
   <div class="wrap">
     <a class="marca" href="index.html"><img src="img/marca.png" alt=""><span class="nome">CLARYAN<small>SOLU&Ccedil;&Otilde;ES &amp; ENGENHARIA</small></span></a>
     <nav class="nav">
-      <a href="index.html#hub">A Claryan</a>
-      <a href="index.html#frentes">Frentes</a>
-      <a href="index.html#como">Como funciona</a>
-      <a href="index.html#mapa">Onde atuamos</a>
+      <a href="index.html">Início</a>
+      <a href="consultoria.html">Claryan Consultoria</a>
+      <a href="academy.html">Claryan Academy</a>
+      <a href="marketing-digital.html">Claryan Marketing</a>
+      <a href="index.html#como">O Método</a>
+      <a href="index.html#mapa">Onde Atuamos</a>
       <a href="index.html#chef">O Chef</a>
-      <a href="index.html#diagnostico">Diagn&oacute;stico</a>
     </nav>
     <a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -343,7 +361,6 @@
   <div class="mk-veu" aria-hidden="true"></div>
   <div class="wrap">
     <a class="voltar" href="index.html">&larr; Voltar para a Claryan</a>
-    <div class="marcador"><i>(01)</i><s></s>Claryan Marketing Digital</div>
     <h1>Produ&ccedil;&atilde;o arrumada que ningu&eacute;m v&ecirc;<br>n&atilde;o vira <mark>venda.</mark></h1>
     <p class="lead">A padaria mudou por dentro. O bairro precisa ver isso por fora &mdash; com foto feita na sua produ&ccedil;&atilde;o, n&atilde;o em banco de imagem.</p>
     <div class="acoes-abre">
@@ -356,14 +373,12 @@
 
 <section class="mk-serv" id="servicos">
   <div class="wrap">
-    <div class="marcador"><i>(02)</i><s></s>O que fazemos</div>
     <div class="sanfona"><div class="linha" data-i="1"><button type="button" class="cab" aria-expanded="false"><em>01</em><h3>Conteúdo para Instagram</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Calendário fechado antes do mês começar, com data e assunto de cada post. Nada de postar quando lembra.</p><div class="tags"><span>Feed e stories</span><span>Legenda e roteiro</span><span>Calendário mensal</span></div></div></div></div><div class="linha" data-i="2"><button type="button" class="cab" aria-expanded="false"><em>02</em><h3>Identidade Visual &amp; Vitrine</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>A mesma cor, a mesma fonte e a mesma assinatura no post, na etiqueta de preço e no cartaz do balcão.</p><div class="tags"><span>Paleta e tipografia</span><span>Etiqueta e cartaz</span><span>Manual curto de uso</span></div></div></div></div><div class="linha" data-i="3"><button type="button" class="cab" aria-expanded="false"><em>03</em><h3>Fotografia &amp; Vídeo de Produção</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Foto feita dentro da padaria, no minuto em que o produto sai do forno. Sem banco de imagem.</p><div class="tags"><span>Foto de produto</span><span>Reels de bancada</span><span>Banco de imagem próprio</span></div></div></div></div><div class="linha" data-i="4"><button type="button" class="cab" aria-expanded="false"><em>04</em><h3>Material de Inauguração</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Tudo o que a loja precisa pra abrir aparecendo: contagem regressiva, convite, faixa e post do dia.</p><div class="tags"><span>Contagem regressiva</span><span>Convite e faixa</span><span>Post de abertura</span></div></div></div></div><div class="linha" data-i="5"><button type="button" class="cab" aria-expanded="false"><em>05</em><h3>Lançamento de Produto Novo</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Quando a consultoria muda o mix, o produto novo estreia divulgado. A produção e a vitrine falam a mesma coisa.</p><div class="tags"><span>Teaser e estreia</span><span>Foto do produto</span><span>Oferta de entrada</span></div></div></div></div><div class="linha" data-i="6"><button type="button" class="cab" aria-expanded="false"><em>06</em><h3>Tráfego Pago no Bairro</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Anúncio que roda num raio curto em volta da loja, pra quem realmente pode atravessar a rua e comprar.</p><div class="tags"><span>Raio de bairro</span><span>Criativo próprio</span><span>Relatório simples</span></div></div></div></div></div>
   </div>
 </section>
 
 <section class="mk-cases">
   <div class="wrap">
-    <div class="marcador"><i>(03)</i><s></s>Na pr&aacute;tica</div>
     <h2>O que a gente grava dentro da padaria</h2>
     <div class="grade-cases"><button type="button" class="case" data-i="0"><div class="moldura"><img src="img/mk-forno.jpg" alt="Bastidores do Forno" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>01</em><b>Bastidores do Forno</b><span class="tag">Produção &amp; Reels</span></div></button><button type="button" class="case" data-i="1"><div class="moldura"><img src="img/mk-vitrine.jpg" alt="Vitrine em Movimento" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>02</em><b>Vitrine em Movimento</b><span class="tag">Vitrine &amp; Balcão</span></div></button><button type="button" class="case" data-i="2"><div class="moldura"><img src="img/mk-lancamento.jpg" alt="Lançamento de Produto" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>03</em><b>Lançamento de Produto</b><span class="tag">Mix &amp; Conversão</span></div></button><button type="button" class="case" data-i="3"><div class="moldura"><img src="img/mk-inauguracao.jpg" alt="Reinauguração de Loja" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>04</em><b>Reinauguração de Loja</b><span class="tag">Inauguração</span></div></button></div>
   </div>
@@ -371,19 +386,26 @@
 
 <section class="mk-proc">
   <div class="wrap">
-    <div class="marcador"><i>(04)</i><s></s>Como o trabalho roda</div>
     <div class="passos-h"><article class="passo-h"><em>01</em><div><h3>Diagnóstico da marca</h3><p>Olhamos o que já existe: perfil, fotos, vitrine e o que o cliente fala da loja.</p></div><i class="risco"></i></article><article class="passo-h"><em>02</em><div><h3>Linha editorial</h3><p>Definimos sobre o que a padaria fala, com que frequência e em que tom.</p></div><i class="risco"></i></article><article class="passo-h"><em>03</em><div><h3>Captação na padaria</h3><p>Dia de gravação dentro da produção e no balcão, com a equipe trabalhando.</p></div><i class="risco"></i></article><article class="passo-h"><em>04</em><div><h3>Publicação e ajuste</h3><p>Publica, mede o que funcionou e corrige a rota no mês seguinte.</p></div><i class="risco"></i></article></div>
   </div>
 </section>
 
 <section class="mk-comp">
   <div class="wrap">
-    <div class="marcador"><i>(05)</i><s></s>O que muda</div>
-    <div class="chaves" role="tablist">
-      <button type="button" class="chave on" data-lado="a" aria-selected="true">Antes</button>
-      <button type="button" class="chave" data-lado="d" aria-selected="false">Depois</button>
+    <h2>Antes e depois</h2>
+    <div class="comp-par">
+      <div class="comp-cx antes">
+        <span class="comp-rot">Antes</span>
+        <ul><li>Posta quando lembra</li><li>Foto de celular, pão frio</li><li>Cada post de um jeito</li><li>Produto novo ninguém sabe</li><li>Legenda só com o preço</li></ul>
+      </div>
+      <div class="comp-seta" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+      </div>
+      <div class="comp-cx depois">
+        <span class="comp-rot">Depois</span>
+        <ul><li>Calendário fechado no mês</li><li>Foto na hora da fornada</li><li>Mesma cara em tudo</li><li>Lançamento estreia divulgado</li><li>Legenda que chama pra loja</li></ul>
+      </div>
     </div>
-    <ul class="lados mostra-a"><li><span class="a">Posta quando lembra</span><span class="d">Calendário fechado no mês</span></li><li><span class="a">Foto de celular, pão frio</span><span class="d">Foto na hora da fornada</span></li><li><span class="a">Cada post de um jeito</span><span class="d">Mesma cara em tudo</span></li><li><span class="a">Produto novo ninguém sabe</span><span class="d">Lançamento estreia divulgado</span></li><li><span class="a">Legenda só com o preço</span><span class="d">Legenda que chama pra loja</span></li></ul>
   </div>
 </section>
 
@@ -406,9 +428,24 @@
 </div>
 
 <footer>
-  <div class="wrap">
-    <div>Claryan Solu&ccedil;&otilde;es &amp; Engenharia &middot; Consultoria em panifica&ccedil;&atilde;o e confeitaria &middot; Atendimento em todo o Brasil</div>
-    <div><a href="https://www.instagram.com/claryan.solucoes" target="_blank" rel="noopener">@claryan.solucoes</a></div>
+  <div class="wrap pe">
+    <p class="pe-sobre">Claryan Soluções &amp; Engenharia · Consultoria em panificação e confeitaria · Atendimento em todo o Brasil</p>
+
+    <div class="pe-redes">
+      <div class="pe-bloco">
+        <span class="pe-rot">Claryan</span>
+        <a href="https://wa.me/5531981072237" target="_blank" rel="noopener" aria-label="WhatsApp da Claryan"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.6 0a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5c0-.1-.5-1.3-.7-1.8s-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+        <a href="https://www.instagram.com/claryan.solucoes" target="_blank" rel="noopener" aria-label="Instagram da Claryan"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9s.7.8.9 1.4c.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2a3.9 3.9 0 0 1-2.3 2.3c-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 0 1-2.3-2.3c-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4s.8-.7 1.4-.9c.4-.2 1-.3 2.2-.4 1.3-.1 1.7-.1 4.8-.1Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.4-.5.2-.9.4-1.2.8s-.6.7-.8 1.2c-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2s.7.6 1.2.8c.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8s.6-.7.8-1.2c.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.4-2.1a3.2 3.2 0 0 0-2-2c-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm6.3-8.2a1.2 1.2 0 1 1-2.3 0 1.2 1.2 0 0 1 2.3 0Z"/></svg></a>
+      </div>
+      <div class="pe-bloco">
+        <span class="pe-rot">Chef Inácio Reis</span>
+        <a href="https://wa.me/5531981072237" target="_blank" rel="noopener" aria-label="WhatsApp do Chef Inácio Reis"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.6 0a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5c0-.1-.5-1.3-.7-1.8s-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+        <a href="https://www.instagram.com/chef_inacioreis" target="_blank" rel="noopener" aria-label="Instagram do Chef Inácio Reis"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9s.7.8.9 1.4c.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2a3.9 3.9 0 0 1-2.3 2.3c-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 0 1-2.3-2.3c-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4s.8-.7 1.4-.9c.4-.2 1-.3 2.2-.4 1.3-.1 1.7-.1 4.8-.1Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.4-.5.2-.9.4-1.2.8s-.6.7-.8 1.2c-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2s.7.6 1.2.8c.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8s.6-.7.8-1.2c.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.4-2.1a3.2 3.2 0 0 0-2-2c-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm6.3-8.2a1.2 1.2 0 1 1-2.3 0 1.2 1.2 0 0 1 2.3 0Z"/></svg></a>
+      </div>
+    </div>
+
+    <p class="pe-cred">Desenvolvido por Claryan Marketing Digital</p>
+    <p class="pe-dir">© 2026 Claryan Soluções &amp; Engenharia. Todos os direitos reservados.</p>
   </div>
 </footer>
 <script>
@@ -444,19 +481,6 @@
     if (a) a.querySelector(".corpo").style.height = a.querySelector(".dentro").offsetHeight + "px";
   });
 
-  /* antes e depois */
-  var lista = document.querySelector(".lados");
-  if (lista) document.querySelectorAll(".chave").forEach(function(b){
-    b.addEventListener("click", function(){
-      var lado = b.getAttribute("data-lado");
-      document.querySelectorAll(".chave").forEach(function(o){
-        var on = o === b;
-        o.classList.toggle("on", on); o.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      lista.classList.toggle("mostra-a", lado === "a");
-      lista.classList.toggle("mostra-d", lado === "d");
-    });
-  });
 
   /* modal dos cases */
   var CASES = window.__CASES || [];
