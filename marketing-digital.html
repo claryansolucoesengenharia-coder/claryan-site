@@ -288,9 +288,10 @@
 .pg-mk .case{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:inherit}
 .pg-mk .case .moldura{position:relative;border-radius:20px;overflow:hidden;background:#15283F;aspect-ratio:9/16;
   box-shadow:0 34px 70px -40px rgba(0,0,0,.8)}
-.pg-mk .case img{width:100%;height:100%;object-fit:cover;display:block;
+.pg-mk .case img,.pg-mk .case video{width:100%;height:100%;object-fit:cover;display:block;
   transition:transform .6s cubic-bezier(.2,.9,.25,1),filter .4s;filter:saturate(.92)}
-.pg-mk .case:hover img{transform:scale(1.05);filter:saturate(1.06)}
+.pg-mk .case:hover img,.pg-mk .case:hover video{transform:scale(1.05);filter:saturate(1.06)}
+.pg-mk .case video{background:#15283F;pointer-events:none}
 .pg-mk .case .seta{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;
   display:grid;place-items:center;background:var(--ouro);color:#14110A;font-size:21px;
   opacity:0;transform:translateY(-8px) scale(.85);transition:opacity .34s,transform .34s cubic-bezier(.2,.9,.25,1)}
@@ -380,7 +381,7 @@
 <section class="mk-cases">
   <div class="wrap">
     <h2>O que a gente grava dentro da padaria</h2>
-    <div class="grade-cases"><button type="button" class="case" data-i="0"><div class="moldura"><img src="img/mk-forno.jpg" alt="Bastidores do Forno" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>01</em><b>Bastidores do Forno</b><span class="tag">Produção &amp; Reels</span></div></button><button type="button" class="case" data-i="1"><div class="moldura"><img src="img/mk-vitrine.jpg" alt="Vitrine em Movimento" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>02</em><b>Vitrine em Movimento</b><span class="tag">Vitrine &amp; Balcão</span></div></button><button type="button" class="case" data-i="2"><div class="moldura"><img src="img/mk-lancamento.jpg" alt="Lançamento de Produto" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>03</em><b>Lançamento de Produto</b><span class="tag">Mix &amp; Conversão</span></div></button><button type="button" class="case" data-i="3"><div class="moldura"><img src="img/mk-inauguracao.jpg" alt="Reinauguração de Loja" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>04</em><b>Reinauguração de Loja</b><span class="tag">Inauguração</span></div></button></div>
+    <div class="grade-cases"><button type="button" class="case" data-i="0"><div class="moldura"><video class="case-vid" poster="img/mk-forno.jpg" muted loop playsinline preload="metadata" aria-label="Bastidores do Forno — reel gravado dentro da produção"><source src="video/reel-forno.mp4" type="video/mp4"></video><span class="seta">&#8599;</span></div><div class="rodape"><em>01</em><b>Bastidores do Forno</b><span class="tag">Produção &amp; Reels</span></div></button><button type="button" class="case" data-i="1"><div class="moldura"><img src="img/mk-vitrine.jpg" alt="Vitrine em Movimento" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>02</em><b>Vitrine em Movimento</b><span class="tag">Vitrine &amp; Balcão</span></div></button><button type="button" class="case" data-i="2"><div class="moldura"><img src="img/mk-lancamento.jpg" alt="Lançamento de Produto" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>03</em><b>Lançamento de Produto</b><span class="tag">Mix &amp; Conversão</span></div></button><button type="button" class="case" data-i="3"><div class="moldura"><img src="img/mk-inauguracao.jpg" alt="Reinauguração de Loja" loading="lazy"><span class="seta">&#8599;</span></div><div class="rodape"><em>04</em><b>Reinauguração de Loja</b><span class="tag">Inauguração</span></div></button></div>
   </div>
 </section>
 
@@ -481,6 +482,29 @@
     if (a) a.querySelector(".corpo").style.height = a.querySelector(".dentro").offsetHeight + "px";
   });
 
+
+  /* video do card: toca no hover no desktop, ao aparecer na tela no celular */
+  (function(){
+    var vids = document.querySelectorAll(".case video");
+    if (!vids.length) return;
+    var fino = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    vids.forEach(function(v){
+      var card = v.closest(".case");
+      if (!card) return;
+      function toca(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      function para(){ v.pause(); try { v.currentTime = 0; } catch (e) {} }
+      if (fino) {
+        card.addEventListener("mouseenter", toca);
+        card.addEventListener("mouseleave", para);
+        card.addEventListener("focus", toca);
+        card.addEventListener("blur", para);
+      } else if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function(es){
+          es.forEach(function(e){ if (e.isIntersecting) { toca(); } else { v.pause(); } });
+        }, { threshold: 0.5 }).observe(v);
+      }
+    });
+  })();
 
   /* modal dos cases */
   var CASES = window.__CASES || [];
