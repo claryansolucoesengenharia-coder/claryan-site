@@ -41,6 +41,11 @@ function iniciar(D) {
   ctrl.autoRotateSpeed = 0.35;
   ctrl.target.set(0, 0, 0);
 
+  /* a roda do mouse rola a pagina; so da zoom depois de clicar no mapa */
+  ctrl.enableZoom = false;
+  tela.addEventListener("pointerdown", () => { ctrl.enableZoom = true; }, true);
+  tela.addEventListener("pointerleave", () => { ctrl.enableZoom = false; });
+
   /* para a rotacao assim que a pessoa encosta */
   let parado = 0;
   const encostou = () => { ctrl.autoRotate = false; parado = performance.now(); };
@@ -290,6 +295,12 @@ function iniciar(D) {
     rend.setPixelRatio(Math.min(devicePixelRatio, 2));
     rend.setSize(w, h, false);
     cam.aspect = w / h;
+    /* tela estreita: a camera recua ate o Brasil caber inteiro */
+    if (!medir.feito && w && h) {
+      medir.feito = true;
+      CAM0.multiplyScalar(Math.min(1.5, Math.max(1, 1.12 / cam.aspect)));
+      cam.position.copy(CAM0);
+    }
     cam.updateProjectionMatrix();
   }
   new ResizeObserver(medir).observe(palco);

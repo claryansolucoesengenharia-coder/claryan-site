@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script src="js/cortina.js" defer></script>
+<script src="js/ux.js" defer></script>
 <style>
 /* entregas em cartao */
 .entregas{margin-top:52px}
@@ -341,17 +342,16 @@
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="index.html"><img src="img/marca.png" alt=""><span class="nome">CLARYAN<small>SOLU&Ccedil;&Otilde;ES &amp; ENGENHARIA</small></span></a>
-    <nav class="nav" id="navPrincipal">
-      <a href="index.html">Início</a>
-      <a href="consultoria.html">Claryan Consultoria</a>
-      <a href="academy.html">Claryan Academy</a>
-      <a href="marketing-digital.html">Claryan Marketing</a>
-      <a href="index.html#como">O Método</a>
-      <a href="index.html#mapa">Onde Atuamos</a>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="consultoria.html">Consultoria</a>
+      <a href="academy.html">Academy</a>
+      <a href="marketing-digital.html" aria-current="page">Marketing</a>
+      <a href="index.html#como">O método</a>
+      <a href="index.html#mapa">Onde atuamos</a>
       <a href="index.html#chef">O Chef</a>
     </nav>
-    <a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">WhatsApp</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navPrincipal"><span></span></button>
+    <button type="button" class="abre-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 </header>
 
@@ -375,6 +375,7 @@
 
 <section class="mk-serv" id="servicos">
   <div class="wrap">
+    <h2>O que fazemos</h2>
     <div class="sanfona"><div class="linha" data-i="1"><button type="button" class="cab" aria-expanded="false"><em>01</em><h3>Conteúdo para Instagram</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Calendário fechado antes do mês começar, com data e assunto de cada post. Nada de postar quando lembra.</p><div class="tags"><span>Feed e stories</span><span>Legenda e roteiro</span><span>Calendário mensal</span></div></div></div></div><div class="linha" data-i="2"><button type="button" class="cab" aria-expanded="false"><em>02</em><h3>Identidade Visual &amp; Vitrine</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>A mesma cor, a mesma fonte e a mesma assinatura no post, na etiqueta de preço e no cartaz do balcão.</p><div class="tags"><span>Paleta e tipografia</span><span>Etiqueta e cartaz</span><span>Manual curto de uso</span></div></div></div></div><div class="linha" data-i="3"><button type="button" class="cab" aria-expanded="false"><em>03</em><h3>Fotografia &amp; Vídeo de Produção</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Foto feita dentro da padaria, no minuto em que o produto sai do forno. Sem banco de imagem.</p><div class="tags"><span>Foto de produto</span><span>Reels de bancada</span><span>Banco de imagem próprio</span></div></div></div></div><div class="linha" data-i="4"><button type="button" class="cab" aria-expanded="false"><em>04</em><h3>Material de Inauguração</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Tudo o que a loja precisa pra abrir aparecendo: contagem regressiva, convite, faixa e post do dia.</p><div class="tags"><span>Contagem regressiva</span><span>Convite e faixa</span><span>Post de abertura</span></div></div></div></div><div class="linha" data-i="5"><button type="button" class="cab" aria-expanded="false"><em>05</em><h3>Lançamento de Produto Novo</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Quando a consultoria muda o mix, o produto novo estreia divulgado. A produção e a vitrine falam a mesma coisa.</p><div class="tags"><span>Teaser e estreia</span><span>Foto do produto</span><span>Oferta de entrada</span></div></div></div></div><div class="linha" data-i="6"><button type="button" class="cab" aria-expanded="false"><em>06</em><h3>Tráfego Pago no Bairro</h3><i class="mais" aria-hidden="true"></i></button><div class="corpo"><div class="dentro"><p>Anúncio que roda num raio curto em volta da loja, pra quem realmente pode atravessar a rua e comprar.</p><div class="tags"><span>Raio de bairro</span><span>Criativo próprio</span><span>Relatório simples</span></div></div></div></div></div>
   </div>
 </section>
@@ -388,6 +389,7 @@
 
 <section class="mk-proc">
   <div class="wrap">
+    <h2>Como o trabalho roda</h2>
     <div class="passos-h"><article class="passo-h"><em>01</em><div><h3>Diagnóstico da marca</h3><p>Olhamos o que já existe: perfil, fotos, vitrine e o que o cliente fala da loja.</p></div><i class="risco"></i></article><article class="passo-h"><em>02</em><div><h3>Linha editorial</h3><p>Definimos sobre o que a padaria fala, com que frequência e em que tom.</p></div><i class="risco"></i></article><article class="passo-h"><em>03</em><div><h3>Captação na padaria</h3><p>Dia de gravação dentro da produção e no balcão, com a equipe trabalhando.</p></div><i class="risco"></i></article><article class="passo-h"><em>04</em><div><h3>Publicação e ajuste</h3><p>Publica, mede o que funcionou e corrige a rota no mês seguinte.</p></div><i class="risco"></i></article></div>
   </div>
 </section>
@@ -415,7 +417,7 @@
   <div class="wrap">
     <h2>Quer colocar a sua padaria na rua?</h2>
     <p class="intro sub">A primeira conversa &eacute; por WhatsApp e n&atilde;o custa nada.</p>
-    <a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">Falar com a Claryan no WhatsApp</a>
+    <a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">Falar no WhatsApp</a>
     <div class="irmas"><a class="irma" href="consultoria.html"><b>Claryan Consultoria</b><span>Processo, custo, layout e equipe treinada no turno.</span></a><a class="irma" href="academy.html"><b>Claryan Academy</b><span>E-books, receituário padronizado e tabela de conversão.</span></a></div>
   </div>
 </section>
@@ -431,7 +433,7 @@
 
 <footer>
   <div class="wrap pe">
-    <p class="pe-sobre">Claryan Soluções &amp; Engenharia · Consultoria em panificação e confeitaria · Atendimento em todo o Brasil</p>
+    <p class="pe-sobre"><span>Claryan Soluções &amp; Engenharia</span> <i>·</i> <span>Consultoria em panificação e confeitaria</span> <i>·</i> <span>Atendimento em todo o Brasil</span></p>
 
     <div class="pe-redes">
       <div class="pe-bloco">
@@ -450,6 +452,8 @@
     <p class="pe-dir">© 2026 Claryan Soluções &amp; Engenharia. Todos os direitos reservados.</p>
   </div>
 </footer>
+
+<div class="barra-acao"><a class="btn" href="https://wa.me/5531981072237" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 <script>
 (function(){
   var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

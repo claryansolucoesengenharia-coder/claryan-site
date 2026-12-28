@@ -70,18 +70,3 @@
     document.addEventListener("DOMContentLoaded", revelar);
   else revelar();
 })();
-
-
-/* menu do celular */
-(function(){
-  var topo = document.querySelector(".topo"), btn = document.getElementById("menuBtn");
-  if (!topo || !btn) return;
-  var nav = topo.querySelector(".nav");
-  function fecha(){ topo.classList.remove("aberto"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Abrir menu"); }
-  function abre(){ topo.classList.add("aberto"); btn.setAttribute("aria-expanded","true"); btn.setAttribute("aria-label","Fechar menu"); }
-  btn.addEventListener("click", function(e){ e.stopPropagation(); topo.classList.contains("aberto") ? fecha() : abre(); });
-  if (nav) nav.addEventListener("click", function(e){ if (e.target.closest("a")) fecha(); });
-  document.addEventListener("click", function(e){ if (topo.classList.contains("aberto") && !topo.contains(e.target)) fecha(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fecha(); });
-  window.addEventListener("resize", function(){ if (window.innerWidth > 980) fecha(); });
-})();
