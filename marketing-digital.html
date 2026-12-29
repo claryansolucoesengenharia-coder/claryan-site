@@ -257,7 +257,7 @@
   font-size:13.5px;color:var(--aco);transition:border-color .2s,color .2s}
 .pg-mk .pill:hover{border-color:var(--ouro);color:var(--cream)}
 
-.pg-mk .mk-serv{background:var(--navy-deep);padding-block:104px}
+.pg-mk .mk-serv{background:var(--navy-deep);padding-block:72px}
 .pg-mk .sanfona{margin-top:34px;border-top:1px solid var(--linha)}
 .pg-mk .linha{border-bottom:1px solid var(--linha)}
 .pg-mk .linha .cab{display:flex;align-items:center;gap:26px;width:100%;background:none;border:0;cursor:pointer;
@@ -282,7 +282,7 @@
   font-family:"Bricolage Grotesque",sans-serif;letter-spacing:.05em;color:#8FA6C0}
 @media(max-width:620px){.pg-mk .linha .dentro{padding-left:4px}.pg-mk .linha .cab{gap:14px}}
 
-.pg-mk .mk-cases{background:var(--navy);padding-block:104px}
+.pg-mk .mk-cases{background:var(--navy);padding-block:72px}
 .pg-mk .mk-cases h2{margin-bottom:16px}
 .pg-mk .grade-cases{display:grid;grid-template-columns:repeat(2,minmax(0,396px));justify-content:center;gap:30px 72px;margin-top:48px}
 .pg-mk .grade-cases .case:nth-child(even){margin-top:82px}
@@ -306,7 +306,7 @@
 @media(max-width:900px){.pg-mk .grade-cases{grid-template-columns:minmax(0,396px);gap:38px}
   .pg-mk .grade-cases .case:nth-child(even){margin-top:0}}
 
-.pg-mk .mk-proc{background:var(--cream);color:var(--tinta);padding-block:104px}
+.pg-mk .mk-proc{background:var(--cream);color:var(--tinta);padding-block:72px}
 .pg-mk .mk-proc .marcador{color:#8A610E}
 .pg-mk .passos-h{display:grid;gap:14px;margin-top:38px}
 .pg-mk .passo-h{position:relative;display:flex;gap:28px;align-items:flex-start;background:#EAE3D5;
@@ -321,7 +321,14 @@
   background:linear-gradient(90deg,#B08A3C,#D9A54A);transition:width .55s cubic-bezier(.2,.8,.3,1)}
 .pg-mk .passo-h:hover .risco{width:100%}
 
-.pg-mk .mk-comp{background:var(--navy-deep);padding-block:96px}
+.pg-mk .mk-comp{background:var(--navy-deep);padding-block:72px}
+.pg-mk .mk-serv>.wrap,.pg-mk .mk-cases>.wrap,.pg-mk .mk-proc>.wrap,.pg-mk .mk-comp>.wrap{padding-block:0}
+@media(max-width:620px){
+  .pg-mk .mk-serv,.pg-mk .mk-cases,.pg-mk .mk-proc,.pg-mk .mk-comp{padding-block:48px}
+  .pg-mk .mk-abre{padding-block:84px 56px}
+  .pg-mk .sanfona{margin-top:24px}
+}
+
 .pg-mk .mk-comp .chaves{margin-top:10px}
 
 .modal .caixa.larga{width:min(940px,100%);padding:30px}

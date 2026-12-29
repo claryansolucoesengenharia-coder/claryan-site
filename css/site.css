@@ -840,7 +840,15 @@ footer .pe{display:block;text-align:center;padding-block:52px 46px}
   .legenda{justify-content:center;gap:10px 18px;font-size:13.5px}
   .conta3d{text-align:center;margin-top:0}
 
-  /* respiro padrao das demais secoes */
-  .claro .wrap,.como .wrap,#chef .wrap{padding-block:52px}
-  #hub .wrap{padding-bottom:48px}
+  /* respiro padrao de todas as secoes: antes variava de 52 a 68px de cada lado,
+     o que somava ate 136px de vazio na troca de uma secao para a outra */
+  main > section > .wrap{padding-block:44px}
+  #hub .wrap{padding-bottom:40px}
+  .sangria .wrap{padding-block:44px 36px}
+  #frentes .wrap{padding-bottom:40px}
+  .depo .wrap{padding-block:44px}
+  #diagnostico .wrap,.fecho .wrap{padding-block:48px}
+  .mapa-cheio .topo-mapa{padding-block:44px 0}
+  /* titulo de secao: encosta menos no que vem antes */
+  .surge{scroll-margin-top:70px}
 }
