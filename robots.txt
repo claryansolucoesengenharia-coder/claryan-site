@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://claryansolucoes.com.br/sitemap.xml
