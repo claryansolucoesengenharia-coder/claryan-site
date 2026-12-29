@@ -22,6 +22,10 @@ window.CLARYAN_RASTREIO = {
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
     (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    /* autoConfig desligado: sem ele o Pixel conta mudanca de ancora (#diagnostico)
+       como pagina nova e dispara um segundo PageView. Os eventos desta pagina
+       sao todos explicitos, entao a coleta automatica nao faz falta. */
+    fbq('set', 'autoConfig', false, cfg.metaPixel);
     fbq('init', cfg.metaPixel);
     fbq('track', 'PageView');
   }
@@ -130,13 +134,24 @@ window.CLARYAN_RASTREIO = {
       app.addEventListener("click", function(e){ if (e.target.closest(".chip")) comeco(); });
 
       /* avanco de passo, pra ver onde as pessoas desistem */
-      var prox = document.getElementById("faProx");
-      if (prox) prox.addEventListener("click", function(){
+      /* so conta o avanco quando o passo mudou de verdade: um clique barrado
+         pela validacao deixa o mesmo passo ativo e nao deve virar evento */
+      function passoAtivo(){
+        var at = document.querySelector(".passo-cx.ativo");
+        return at ? at.getAttribute("data-passo") : null;
+      }
+      /* na fase de captura, para ler o passo ANTES de o formulario trocar de passo:
+         um ouvinte no proprio botao rodaria depois, vendo o passo ja trocado */
+      document.addEventListener("click", function(ev){
+        var alvo = ev.target && ev.target.closest ? ev.target.closest("#faProx") : null;
+        if (!alvo) return;
+        var antes = passoAtivo();
         setTimeout(function(){
-          var at = document.querySelector(".passo-cx.ativo");
-          if (at) evento("ViewContent", "prediagnostico_passo", juntar({ passo: at.getAttribute("data-passo") }));
-        }, 60);
-      });
+          var depois = passoAtivo();
+          if (!depois || depois === antes) return;
+          evento("ViewContent", "prediagnostico_passo", juntar({ passo: depois }));
+        }, 120);
+      }, true);
     })();
 
     /* 4. CONCLUSAO DO ENVIO */
