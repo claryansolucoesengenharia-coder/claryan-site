@@ -216,7 +216,7 @@ function iniciar(D) {
     const h3 = cartao.querySelector("h3");
     h3.textContent = cab;
     h3.hidden = !cab;
-    cartao.querySelector("p").textContent = res;
+    cartao.querySelector("p.res").textContent = res;
     cartao.querySelector(".selo").textContent = nivel(c);
     cartao.classList.add("ver");
   }

@@ -275,7 +275,7 @@ h2{font-size:clamp(1.95rem,4vw,3rem);max-width:20ch;text-wrap:balance}
 .palco3d .falhou{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;
   padding:30px;color:var(--aco);font-size:15px;background:rgba(6,19,36,.7)}
 @media(max-width:720px){.mapa-cheio{min-height:84vh}.mapa-cheio .topo-mapa{padding-block:56px 0}
-  .conta3d{display:none}}
+  .conta3d{position:static;flex-direction:row;gap:6px;padding:0;margin-top:10px;background:none;border:0;box-shadow:none;font-size:13px;justify-content:center}.conta3d span{display:inline}.conta3d b{font-size:15px}}
 
 /* chef */
 .chef{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:52px;align-items:start}

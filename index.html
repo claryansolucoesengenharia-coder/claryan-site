@@ -99,7 +99,7 @@
   </div>
   <div class="dor-modal" id="dorModal" role="dialog" aria-modal="true" aria-labelledby="dorTit" hidden>
     <div class="dor-cx" role="document"><button type="button" class="dor-x" aria-label="Fechar">&times;</button><h3 id="dorTit"></h3><div class="dor-corpo"></div><div class="dor-pe"><button type="button" class="dor-fecha">Voltar</button><a class="btn dor-cta" href="#diagnostico">Fazer pré-diagnóstico gratuito</a></div></div>
-</section>
+</div></section>
 
 <section class="simul" id="simulador">
   <div class="wrap">
@@ -515,7 +515,7 @@
     function montarResumo(){
       var L = [["Proprietário", campo("nome")], ["Empresa", campo("empresa")],
                ["Cidade/estado", campo("cidade")]];
-      if (campo("cnpj")) L.push(["CNPJ", campo("cnpj")]);
+      
       escolhas().forEach(function(e){ L.push([e.p, e.r]); });
       L.push(["O que quer resolver", campo("resolver")]);
       resumo.innerHTML = L.map(function(x){
@@ -832,7 +832,7 @@
           : "Pronto. O WhatsApp abre com tudo preenchido.";
       }
     }
-    ["nome","empresa","cidade","cnpj"].forEach(function(id){
+    ["nome","empresa","cidade"].forEach(function(id){
       var e = document.getElementById(id);
       if (e) e.addEventListener("input", conferir);
     });
@@ -842,7 +842,7 @@
       L.push("");
       L.push("Proprietário: " + val("nome"));
       L.push("Empresa: " + val("empresa"));
-      if (val("cnpj")) L.push("CNPJ: " + val("cnpj"));
+      
       L.push("Cidade/estado: " + val("cidade"));
       L.push("Produção: " + resp.equipe + " pessoas");
       L.push("Faturamento médio: " + resp.fat);
