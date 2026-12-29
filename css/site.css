@@ -791,3 +791,18 @@ footer .pe{display:block;text-align:center;padding-block:52px 46px}
   .depo-card h3{font-size:1.02rem}
   .depo-card p{font-size:14px}
 }
+
+/* cabeçalho: com o botão e o menu maiores, aperta um pouco entre 981 e 1320px */
+@media(min-width:981px) and (max-width:1320px){
+  .topo .wrap{padding-inline:clamp(16px,2.4vw,34px)}
+  .topo .btn{padding:10px 15px;font-size:13.5px}
+  .nav{gap:clamp(11px,1.5vw,20px)}
+  .nav a{font-size:14px}
+}
+@media(min-width:981px) and (max-width:1100px){
+  .topo .wrap{padding-inline:14px}
+  .topo .btn{padding:9px 12px;font-size:12.5px}
+  .nav{gap:10px}
+  .nav a{font-size:13px}
+  .marca small{display:none}
+}
