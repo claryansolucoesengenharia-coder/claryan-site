@@ -806,3 +806,8 @@ footer .pe{display:block;text-align:center;padding-block:52px 46px}
   .nav a{font-size:13px}
   .marca small{display:none}
 }
+
+/* ===== campo de WhatsApp: texto de apoio ===== */
+.campos .ajuda-campo{grid-column:1/-1;margin:-6px 0 0;font-size:13.5px;line-height:1.45;color:var(--t2,#5a6475)}
+.campos input[aria-invalid="true"]{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+@media(max-width:620px){.campos .ajuda-campo{margin-top:-2px}}
