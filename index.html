@@ -82,12 +82,7 @@
     </ul>
   </div>
   <div class="dor-modal" id="dorModal" role="dialog" aria-modal="true" aria-labelledby="dorTit" hidden>
-    <div class="dor-cx" role="document">
-      <h3 id="dorTit"></h3>
-      <div class="dor-corpo"></div>
-      <button type="button" class="dor-fecha">Voltar</button>
-    </div>
-  </div>
+    <div class="dor-cx" role="document"><button type="button" class="dor-x" aria-label="Fechar">&times;</button><h3 id="dorTit"></h3><div class="dor-corpo"></div><div class="dor-pe"><button type="button" class="dor-fecha">Voltar</button><a class="btn dor-cta" href="#diagnostico">Agendar diagnóstico</a></div></div>
 </section>
 
 <section class="simul" id="simulador">
@@ -243,12 +238,7 @@
          </div>
        </article>
      ============================================================ -->
-<section id="resultados" class="claro resultados" hidden>
-  <div class="wrap">
-    <h2>Antes e depois, dentro da produção</h2>
-    <div class="casos"></div>
-  </div>
-</section>
+<!-- Antes e depois: devolver quando houver caso real com foto e numero -->
 
 <section id="mapa" class="mapa-cheio">
   <div class="wrap topo-mapa">
@@ -278,7 +268,7 @@
       <span><i class="r"></i>Polo com retorno</span>
       <span><i class="f"></i>Cidade atendida</span>
     </div>
-    <div class="conta3d"><b id="n3dCid">64</b><span id="n3dUf">16 estados</span></div>
+    <div class="conta3d"><b id="n3dCid">64</b><span id="n3dCidRot">cidades</span><span id="n3dUf">16 estados</span></div>
   </div>
 </section>
 
@@ -362,7 +352,7 @@
 
 <footer>
   <div class="wrap pe">
-    <p class="pe-sobre"><span>Claryan Soluções &amp; Engenharia</span> <i>·</i> <span>Consultoria em panificação e confeitaria</span> <i>·</i> <span>Atendimento em todo o Brasil</span></p>
+    <p class="pe-sobre"><span>Claryan Soluções &amp; Engenharia</span> <i>·</i> <span>Consultoria em panificação e confeitaria</span> <i>·</i> <span class="pe-nq">Atendimento em todo o Brasil</span></p><nav class="pe-links" aria-label="Links rápidos"><a href="index.html">Início</a><a href="consultoria.html">Claryan Consultoria</a><a href="academy.html">Claryan Academy</a><a href="marketing-digital.html">Claryan Marketing</a><a href="https://wa.me/5531981072237" target="_blank" rel="noopener">(31) 98107-2237</a></nav>
 
     <div class="pe-redes">
       <div class="pe-bloco">
@@ -602,7 +592,7 @@
     document.querySelectorAll(".dores .dor-abre").forEach(function(b){
       b.addEventListener("click", function(){ voltou = b; abrir(b.closest("li")); });
     });
-    modal.querySelector(".dor-fecha").addEventListener("click", fechar);
+    modal.querySelectorAll(".dor-fecha, .dor-x, .dor-cta").forEach(function(b){ b.addEventListener("click", fechar); });
     modal.addEventListener("click", function(e){ if (e.target === modal) fechar(); });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) fechar(); });
   })();
@@ -798,7 +788,7 @@
       if (f.length) bt.removeAttribute("href"); else bt.href = endereco();
       if (nota) {
         nota.textContent = f.length
-          ? "Falta " + (f.length > 2 ? f.length + " respostas" : f.join(" e ")) + "."
+          ? (f.length > 1 ? "Faltam " : "Falta ") + (f.length > 2 ? f.length + " respostas" : f.join(" e ")) + "."
           : "Pronto. O WhatsApp abre com tudo preenchido.";
       }
     }
@@ -842,7 +832,19 @@ if(u)u.textContent=new Set(D.cidades.map(function(x){return x.uf})).size+" estad
 /* o mapa 3D e pesado: so baixa quando a pessoa esta chegando nele */
 (function(){
   var p=document.getElementById("palco3d"); if(!p) return;
-  function falhou(){ if(window.__MAPA3D_OK||p.querySelector(".falhou")) return; p.insertAdjacentHTML("beforeend",'<div class="falhou">N\u00e3o deu pra carregar o mapa 3D aqui. Verifique a conex\u00e3o ou tente em outro navegador.</div>'); }
+  function falhou(){ if(window.__MAPA3D_OK||p.querySelector(".falhou")) return;
+      var cart=document.getElementById("cartao3d"); if(cart) cart.hidden=true;
+      var rst=document.getElementById("reset3d"); if(rst) rst.hidden=true;
+      var D=window.__MAPA3D, corpo="";
+      if(D&&D.cidades&&D.cidades.length){
+        var porUf={};
+        D.cidades.forEach(function(c){ (porUf[c.uf]=porUf[c.uf]||[]).push(c.n); });
+        corpo='<p class="ml-tit">Onde a Claryan j\u00e1 esteve</p><dl class="ml-grade">'+
+          Object.keys(porUf).sort().map(function(uf){
+            return '<div><dt>'+uf+'</dt><dd>'+porUf[uf].sort().join(" \u00b7 ")+'</dd></div>';
+          }).join("")+'</dl>';
+      } else { corpo='<p class="ml-tit">N\u00e3o deu pra carregar o mapa aqui.</p>'; }
+      p.insertAdjacentHTML("beforeend",'<div class="falhou"><div class="mapa-lista">'+corpo+'</div></div>'); }
   function carregar(){ import("./js/mapa3d.js").catch(falhou); setTimeout(falhou,9000); }
   if(!("IntersectionObserver" in window)) return carregar();
   var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ o.disconnect(); carregar(); } },{rootMargin:"900px 0px"});
