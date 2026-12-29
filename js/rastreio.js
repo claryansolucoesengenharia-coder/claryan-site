@@ -5,8 +5,8 @@
    Enquanto estiverem vazios nada é carregado e nada dispara.
    ============================================================ */
 window.CLARYAN_RASTREIO = {
-  metaPixel: "",   /* ex.: "123456789012345"  */
-  ga4: ""          /* ex.: "G-XXXXXXXXXX"     */
+  metaPixel: "1168685062602102",   /* Pixel da Meta */
+  ga4: "G-V8LMQ5BR5K"              /* Google Analytics 4 */
 };
 
 (function(){
