@@ -501,6 +501,24 @@
     });
   })();
 
+  /* rodape discreto de origem do anuncio: so aparece quando ha UTM */
+  function rodapeOrigem(){
+    var u = {};
+    try {
+      if (typeof window.claryanOrigem === "function") u = window.claryanOrigem() || {};
+      else {
+        var p = new URLSearchParams(location.search);
+        ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){ if (p.get(k)) u[k] = p.get(k); });
+        if (!Object.keys(u).length){
+          var g = sessionStorage.getItem("claryan_utm");
+          if (g) u = JSON.parse(g) || {};
+        }
+      }
+    } catch (e) { return ""; }
+    var partes = [u.utm_source, u.utm_campaign, u.utm_content].filter(function(x){ return x; });
+    return partes.length ? "Origem: " + partes.join(" · ") : "";
+  }
+
   /* diagnostico em passos, um de cada vez */
   (function(){
     var app = document.getElementById("formApp");
@@ -894,6 +912,8 @@
       L.push("");
       L.push("Principal dor: " + resp.dor);
       L.push("O que quero resolver: " + val("resolver"));
+      var o = rodapeOrigem();
+      if (o){ L.push(""); L.push(o); }
       return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(L.join("\n"));
     }
     if (bt) bt.addEventListener("click", function(){
