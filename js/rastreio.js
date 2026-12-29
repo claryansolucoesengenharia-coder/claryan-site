@@ -22,11 +22,16 @@ window.CLARYAN_RASTREIO = {
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
     (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    /* autoConfig desligado: sem ele o Pixel conta mudanca de ancora (#diagnostico)
-       como pagina nova e dispara um segundo PageView. Os eventos desta pagina
-       sao todos explicitos, entao a coleta automatica nao faz falta. */
+    /* O fbevents.js real observa pushState e hashchange por conta propria, e
+       autoConfig:false sozinho nao segura isso: clicar em #diagnostico virava
+       um PageView novo. As tres linhas abaixo precisam estar definidas ANTES
+       do init, porque a biblioteca as le quando termina de carregar. */
+    window._fbq = window._fbq || {};
+    fbq.disablePushState = true;        /* nao conta mudanca de historico/ancora */
+    fbq.allowDuplicatePageViews = false; /* nunca repete PageView na mesma carga */
     fbq('set', 'autoConfig', false, cfg.metaPixel);
     fbq('init', cfg.metaPixel);
+    /* unico PageView do site: so no carregamento real da pagina */
     fbq('track', 'PageView');
   }
 
